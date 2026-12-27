@@ -118,6 +118,21 @@ while read IP FQDN HOST SUBNET; do
     ssh -n root@${IP} systemctl restart systemd-hostnamed
 done < machines.txt
 ```
+If there is no lines that starts with loopback IP address on your devices then use the following command:
+
+```bash
+armin@nb-pf565v12:~/kubernetes-the-hard-way-pi$ while read -r IP FQDN HOST SUBNET; do
+  CMD="
+    if grep -q '^127.0.1.1' /etc/hosts; then
+      sed -i 's|^127.0.1.1.*|127.0.1.1 ${FQDN} ${HOST}|' /etc/hosts
+    else
+      echo '127.0.1.1 ${FQDN} ${HOST}' >> /etc/hosts
+    fi
+  "
+
+  ssh -n root@${IP} "$CMD"
+done < machines.txt
+```
 
 Verify the hostname is set on each machine:
 
