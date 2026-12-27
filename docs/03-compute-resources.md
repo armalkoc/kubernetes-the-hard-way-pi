@@ -80,12 +80,19 @@ while read IP FQDN HOST SUBNET; do
   ssh-copy-id root@${IP}
 done < machines.txt
 ```
-
+If you have several .pub keys generated use -i to specify which one you want to copy .
 Once each key is added, verify SSH public key access is working:
 
 ```bash
 while read IP FQDN HOST SUBNET; do
   ssh -n root@${IP} hostname
+done < machines.txt
+```
+If you want to chanhe hostname on all servers in your machines.txt use the following command:
+
+```bash
+while read -r IP FQDN HOST SUBNET; do 
+  ssh root@${IP} hostnamectl set-hostname ${HOST}; 
 done < machines.txt
 ```
 
