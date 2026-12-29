@@ -52,5 +52,7 @@ service-account-csr.json
 
 # Downloaded Kubernetes binaries and dependencies
 downloads/
-ca.key
-ca.crt
+*.key
+*.crt
+*.csr
+*.srl
