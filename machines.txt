@@ -1,4 +1,4 @@
 192.168.0.110 server.kubernetes.local server
-192.168.0.111 node-0.kubernetes.local node-0 192.168.0.0/24
-192.168.0.112 node-1.kubernetes.local node-1 192.168.0.0/24
-192.168.0.113 node-2.kubernetes.local node-2 192.168.0.0/24
+192.168.0.111 node-0.kubernetes.local node-0 10.200.0.0/24
+192.168.0.112 node-1.kubernetes.local node-1 10.200.1.0/24
+192.168.0.113 node-2.kubernetes.local node-2 10.200.2.0/24
