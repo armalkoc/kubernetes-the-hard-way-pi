@@ -35,18 +35,21 @@ EOF
 ```bash
 ssh root@node-0 <<EOF
   ip route add ${NODE_1_SUBNET} via ${NODE_1_IP}
+  ip route add ${NODE_2_SUBNET} via ${NODE_2_IP}
 EOF
 ```
 
 ```bash
 ssh root@node-1 <<EOF
   ip route add ${NODE_0_SUBNET} via ${NODE_0_IP}
+  ip route add ${NODE_2_SUBNET} via ${NODE_2_IP}
 EOF
 ```
 
 ```bash
 ssh root@node-2 <<EOF
-  ip route add ${NODE_2_SUBNET} via ${NODE_2_IP}
+  ip route add ${NODE_0_SUBNET} via ${NODE_0_IP}
+  ip route add ${NODE_1_SUBNET} via ${NODE_1_IP}
 EOF
 ```
 
